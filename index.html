@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البروفايل المهني | أسامة عبد العزيز الجابري</title>
+    <!-- استدعاء خط Cairo الاحترافي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- مكتبة توليد الـ QR Code تلقائياً -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-light: #f4f6f9;       /* الخلفية الفاتحة */
+            --text-dark: #2d3748;      /* النص الغامق */
+            --primary-navy: #1a365d;   /* الكحلي الأساسي */
+            --secondary-gray: #718096; /* الرمادي للفرعيات */
+            --white: #ffffff;
+            --accent-blue: #2b6cb0;    
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 30px;
+        }
+
+        /* العمود الجانبي الكحلي */
+        .sidebar {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(26, 54, 93, 0.15);
+            height: fit-content;
+            position: sticky;
+            top: 40px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            margin-bottom: 20px;
+            background-color: #e2e8f0; /* خلفية مؤقتة للصورة */
+        }
+
+        .sidebar h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .sidebar .title {
+            color: #cbd5e0;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            text-align: right;
+            margin-bottom: 25px;
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: var(--white);
+            color: var(--primary-navy);
+        }
+
+        /* الباركود التفاعلي */
+        .qr-section {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 20px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .qr-section p {
+            font-size: 12px;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        #qrcode img {
+            border: 6px solid white;
+            border-radius: 6px;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
+            border-right: 6px solid var(--secondary-gray);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.04);
+            border-right-color: var(--primary-navy);
+        }
+
+        .card h2 {
+            color: var(--primary-navy);
+            font-size: 19px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+
+        /* المهارات كبطاقات صغيرة متفاعلة */
+        .skills-section h3 {
+            font-size: 15px;
+            color: var(--secondary-gray);
+            margin: 15px 0 8px 0;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-light);
+            color: var(--primary-navy);
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-tag:hover {
+            background-color: var(--primary-navy);
+            color: var(--white);
+        }
+
+        /* الخط الزمني للخبرات */
+        .timeline-item {
+            border-right: 2px solid #e2e8f0;
+            padding-right: 20px;
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            background-color: var(--secondary-gray);
+            border-radius: 50%;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: var(--secondary-gray);
+            font-weight: 700;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .timeline-company {
+            color: var(--accent-blue);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .timeline-desc {
+            font-size: 13.5px;
+            color: #4a5568;
+            padding-right: 5px;
+        }
+        
+        .timeline-desc li {
+            margin-bottom: 4px;
+            list-style-type: square;
+            margin-right: 15px;
+        }
+
+        /* البحوث والأوراق */
+        .research-item {
+            background-color: var(--bg-light);
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            border-left: 4px solid var(--primary-navy);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 10px;
+                padding: 10px;
+            }
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- العمود الجانبي الثابت -->
+        <aside class="sidebar">
+            <!-- استبدل الصورة أدناه برابط صورتك الشخصية الحقيقية (مثال: profile.jpg) -->
+            <img src="صورة أسامة.png" alt="أسامة الجابري" class="profile-img">
+            
+            <h1>أسامة عبد العزيز الجابري</h1>
+            <p class="title">أخصائي قانوني ومراجع داخلي متدرب</p>
+            
+            <div class="contact-info">
+                <p>📍 المدينة المنورة، السعودية</p>
+                <p>📞 966541429636+</p>
+                <p>✉️ osama-a-aljabri@hotmail.com</p>
+            </div>
+
+            <div class="contact-buttons">
+                <a href="mailto:osama-a-aljabri@hotmail.com" class="btn">تواصل عبر البريد</a>
+                <a href="https://linkedin.com/in/osama-a-aljabri" target="_blank" class="btn">الملف الشخصي على LinkedIn</a>
+            </div>
+
+            <!-- قسم الباركود الذكي -->
+            <div class="qr-section">
+                <p>امسح الكود لتصفح البروفايل مباشرة</p>
+                <div id="qrcode"></div>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي (ألوان فاتحة مريحة للعين مع لمسات رمادية) -->
+        <main class="main-content">
+            
+            <!-- الخلاصة التعريفية -->
+            <section class="card">
+                <h2>👤 نبذة تعريفية</h2>
+                <p>مختص قانوني شغوف وحاصل على بكالوريوس الحقوق بمرتبة الشرف الأولى، وأتابع حالياً دراسة ماجستير الأنظمة. أمتلك خبرة عملية تجمع بين الحوكمة والمراجعة الداخلية في القطاع الثالث، والعمل القانوني وصياغة المذكرات والدفوع في شركات المحاماة. أسعى لتوظيف مهاراتي الرقابية والتحليلية في حماية الكيانات القانونية ورفع كفاءتها التشغيلية والتزامها بالأنظمة.</p>
+            </section>
+
+            <!-- التعليم -->
+            <section class="card">
+                <h2>🎓 المؤهل الدراسي</h2>
+                <div class="timeline-item" style="border-right-color: var(--primary-navy);">
+                    <span class="timeline-date">2025 - حتى الآن</span>
+                    <p class="timeline-title">ماجستير الأنظمة</p>
+                    <p class="timeline-company">الجامعة الإسلامية بالمدينة المنورة</p>
+                </div>
+                <div class="timeline-item" style="border-right-color: var(--primary-navy);">
+                    <span class="timeline-date">خريج 2024</span>
+                    <p class="timeline-title">بكالوريوس الحقوق</p>
+                    <p class="timeline-company">جامعة طيبة</p>
+                    <p style="font-size: 13.5px; color: var(--secondary-gray);">• تقدير: <strong>امتياز مع مرتبة الشرف الأولى</strong> | معدل: <strong>4.94 / 5</strong></p>
+                </div>
+            </section>
+
+            <!-- الخبرات العملية -->
+            <section class="card">
+                <h2>💼 الخبرات المهنية</h2>
+                
+                <div class="timeline-item">
+                    <span class="timeline-date">نوفمبر 2025 - حتى الآن</span>
+                    <p class="timeline-title">سكرتير إدارة Mراجعة الداخلية</p>
+                    <p class="timeline-company">جمعية مستودع المدينة المنورة الخيري</p>
+                    <ul class="timeline-desc">
+                        <li>المساهمة في إعداد وتطوير خطط المراجعة الداخلية السنوية بناءً على تقييم المخاطر.</li>
+                        <li>تنفيذ الجولات التفتيشية والميدانية للتحقق من الالتزام بالسياسات.</li>
+                        <li>دعم الفريق في صياغة تقارير مراجعة دقيقة وموضوعية توضح الثغرات وتوفر توصيات عملية للإدارة العليا.</li>
+                        <li>متابعة تنفيذ خطط العمل التصحيحية المتفق عليها مع مدراء الإدارات لضمان معالجة الملاحظات.</li>
+                        <li>تقديم الدعم للإدارات في حوكمة العمل وبناء اللوائح والأدلة الإجرائية، وتنظيم وأرشفة الملفات بسرية عالية.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">فبراير 2025 - أبريل 2025</span>
+                    <p class="timeline-title">محامي متدرب</p>
+                    <p class="timeline-company">شركة مشاري بن سعود للمحاماة والاستشارات القانونية</p>
+                    <ul class="timeline-desc">
+                        <li>إعداد وصياغة اللوائح الاعتراضية والمذكرات القانونية لمختلف القضايا.</li>
+                        <li>تقديم الدعم في دراسة وتكييف القضايا وتقديم الاستشارات القانونية الدقيقة.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">سبتمبر 2024 - فبراير 2025</span>
+                    <p class="timeline-title">أخصائي قانوني</p>
+                    <p class="timeline-company">مكتب المحامي والمستشار عادل بن عتقاء التميمي</p>
+                    <ul class="timeline-desc">
+                        <li>دراسة وتحليل القضايا وإعداد الدفوع وكتابة المذكرات القانونية وتدقيق العقود والاتفاقيات.</li>
+                        <li>التعامل الاحترافي واليومي مع مختلف المنصات العدلية الحكومية.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">أغسطس 2023 - يناير 2024</span>
+                    <p class="timeline-title">تدريب ميداني</p>
+                    <p class="timeline-company">جامعة طيبة</p>
+                    <p class="timeline-desc">التدرب على الإجراءات القانونية والإدارية والبحث القانوني المحكم داخل المنظومة الأكاديمية.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="timeline-date">أغسطس 2023 - سبتمبر 2023</span>
+                    <p class="timeline-title">تدريب تعاوني</p>
+                    <p class="timeline-company">شركة وجيز للمحاماة والاستشارات القانونية</p>
+                    <p class="timeline-desc">الاطلاع على بيئة العمل القانوني، صياغة العقود والمذكرات، وتحليل السوابق القضائية.</p>
+                </div>
+            </section>
+
+            <!-- المهارات الاحترافية -->
+            <section class="card">
+                <h2>🛠️ المهارات المهنية والتقنية</h2>
+                
+                <div class="skills-section">
+                    <h3>المهارات القانونية والرقابية:</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">الصياغة القانونية المتقنة</span>
+                        <span class="skill-tag">تقديم الاستشارات والتمثيل القانوني</span>
+                        <span class="skill-tag">إدارة المخاطر والتنبؤ بالثغرات</span>
+                        <span class="skill-tag">الحوكمة والالتزام</span>
+                        <span class="skill-tag">التسوية الودية والتفاوض</span>
+                    </div>
+                </div>
+
+                <div class="skills-section">
+                    <h3>المهارات التقنية والإدارية:</h3>
+                    <div class="skills-container">
+                        <span class="skill-tag">المنصات العدلية الرقمية</span>
+                        <span class="skill-tag">تصميم المواقع الإلكترونية</span>
+                        <span class="skill-tag">حزمة MS Office 365</span>
+                        <span class="skill-tag">إدارة المكاتب والسكرتارية</span>
+                        <span class="skill-tag">كتابة التقارير الإدارية</span>
+                        <span class="skill-tag">إعداد العروض التقديمية والتصميم</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- البحوث والشهادات -->
+            <section class="card">
+                <h2>📜 البحوث العلمية والشهادات المهنية</h2>
+                
+                <h3 style="font-size: 15px; color: var(--primary-navy); margin-bottom: 10px;">📚 البحوث العلمية المنشورة/المعدة:</h3>
+                <div class="research-item">
+                    <strong>2026:</strong> بحث بعنوان "المسؤولية الجزائية عن جريمة غسل الأموال في الجمعيات الخيرية".
+                </div>
+                <div class="research-item">
+                    <strong>2024:</strong> بحث بعنوان "الحماية القانونية للمستهلك الإلكتروني في ظل النظام السعودي".
+                </div>
+
+                <h3 style="font-size: 15px; color: var(--primary-navy); margin: 20px 0 10px 0;">🏅 الشهادات والدورات المهنية:</h3>
+                <p style="font-size: 14px; margin-bottom: 8px;">• <strong>زمالة المستشار الوقفي (النسخة الثالثة)</strong> - 2025م.</p>
+                <p style="font-size: 14px; color: var(--secondary-gray);">• حضور دورات تدريبية متنوعة داخل وخارج التخصص تزيد عن <strong>100 ساعة تدريبية</strong>.</p>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // ميزة ذكية لتوليد الباركود تلقائياً بناءً على الرابط المرفوع عليه الموقع
+        window.addEventListener("DOMContentLoaded", () => {
+            let currentUrl = window.location.href;
+            
+            // في حال تجربة الملف محلياً على جهازك، سيشير الباركود افتراضياً لحساب الـ LinkedIn الخاص بك
+            if(currentUrl.startsWith("file://")) {
+                currentUrl = "https://linkedin.com/in/osama-a-aljabri"; 
+            }
+
+            new QRCode(document.getElementById("qrcode"), {
+                text: currentUrl,
+                width: 110,
+                height: 110,
+                colorDark : "#1a365d", 
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        });
+    </script>
+</body>
+</html>
